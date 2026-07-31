@@ -2,6 +2,8 @@ const express = require('express');
 
 const app = express();
 
+const { adminAuth, userAuth } = require("./middlewares/auth");
+
 // //Request Handler
 // // app.use("/", (req, res) => {
 // //   res.send("Welcome to Dashboard..")
@@ -99,7 +101,7 @@ const app = express();
 
      // Lets play with 4 Route handler with next().
 
-     app.use("/user", (req, res, next) => {
+     /* app.use("/user", (req, res, next) => {
         console.log("Route Handler !")
         //res.send("Resopnse !")
         next()
@@ -115,8 +117,51 @@ const app = express();
         console.log("Route Handler 4 !")
         res.send("Response 4 !")
     })
-    
+    */
 
+    // Auth Middlewares
+
+    app.use("/admin", adminAuth);
+
+    app.post("/user/register", (req, res) => {
+        res.send("User Registered Successfully...");
+    });
+
+    app.post("/user/login", (req, res) => {
+        res.send("User Loged in Successfully...");
+    });
+
+    app.get("/admin/getAllData", (req, res) => {
+        res.send("All Data send..")
+    });
+
+    app.post("/admin/createData", (req, res) => {
+        res.send("Data saved into Database..")
+    });
+
+    app.put("/admin/modifyData", (req, res) => {
+        res.send("Data modified successfully...")
+    });
+
+    app.delete("/admin/deleteData", (req, res) => {
+        res.send("Data deleted successfully...")
+    });
+
+    app.get("/user/getAllData", userAuth, (req, res) => {
+        res.send("All data sent...")
+    });
+
+    app.post("/user/createData", userAuth, (req, res) => {
+        res.send("Data send to DB by User...")
+    });
+
+    app.put("/user/modifyData", userAuth, (req, res) => {
+        res.send("Data modified by User...")
+    });
+
+    app.delete("/user/deleteData", userAuth, (req, res) => {
+        res.send("Data deleted by User...")
+    });
 
 
 app.listen(7777, () => {
