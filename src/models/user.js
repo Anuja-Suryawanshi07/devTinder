@@ -1,26 +1,70 @@
 const mongoose = require('mongoose');
+const validator = require('validator');
 
-const userSchema = new mongoose.Schema({
+const userSchema = new mongoose.Schema({ 
     firstName: {
-        type: String
+        type: String,
+        required: true,
+        minlength: 4,
+        maxlength: 50,
     },
     lastName: {
         type: String
     },
     emailId: {
-        type: String
+        type: String,
+        lowercase: true,
+        required: true,
+        unique: true,
+        trim: true,
+        validate(value){
+            if(!validator.isEmail(value)){
+                throw new Error("Invalid email address:"+ value);
+            }
+        }
     },
     password: {
-        type: String
+        type: String,
+        required: true,
+        validate(value){
+            if(!validator.isStrongPassword(value)){
+                throw new Error("Enter Strong Password:"+ value);
+            }
+        }
     },
     age: {
-        type: Number
+        type: Number,
+        min: 18,
     },
     gender: {
-        type: String
+        type: String,
+        validate(value){
+            if (!["male", "female", "others"].includes(value)){
+                throw new Error("Gender Data is not valid");
+            }
+        }
     },
+    photoUrl: {
+        type: String,
+        default:"https://www.vhv.rs/dpng/d/256-2569650_men-profile-icon-png-image-free-download-searchpng.png",
+        validate(value){
+            if(!validator.isURL(value)){
+                throw new Error("The URL is not valid:"+ value);
+            }
+        }
+    },
+    about: {
+        type: String,
+        default: "This is a default about of the user..",
+    },
+    skills: {
+        type: [String],
+
+    }
+}, { 
+    timestamps: true 
 });
 
-const User = mongoose.model("User", userSchema);
+const User = mongoose.models.User || mongoose.model("User", userSchema);
 
 module.exports = User;
