@@ -63,14 +63,14 @@ app.post("/login", async (req, res) => {
       throw new Error("Invalid Credentials...");
     }
 
-    const isPasswordValid = await bcrypt.compare(password, user.password);
+    const isPasswordValid = await user.validatePassword(password);
 
     if (isPasswordValid) {
       // Generate JWT Token
-      const token = await jwt.sign({ _id: user._id }, "My_Secret_Key@123");
+      const token = await user.getJWT();
       //console.log(token);
       // Add the Token to cookie and send the response back to the user
-      res.cookie("token", token);
+      res.cookie("token", token, {expires: new Date(Date.now() + 8 * 3600000),});
       res.send("Login Successful...");
     } else {
       throw new Error("Invalid Credentials....");
@@ -89,6 +89,12 @@ app.get("/profile", userAuth, async (req, res) => {
   } catch (err) {
     res.status(400).send("ERROR : " + err.message);
   }
+});
+
+app.post ("/sendConnectionRequest", userAuth, async(req, res) => {
+    //sending the connection request
+    //console.log(req.user.firstName + " " +"Sending the connection request");
+    res.send(req.user.firstName + " " +"sent the connection request!");
 });
 // 2. GET users by EmailId (Using Query Params: /user?emailId=...)
 app.get("/user", async (req, res) => {
