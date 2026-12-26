@@ -4,8 +4,8 @@
   "description": "NodeJS Project",
   "main": "index.js",
   "scripts": {
-    "start": "node src/app.js",
-    "dev": "nodemon src/app.js"
+    "start": "node --env-file=.env src/app.js",
+    "dev": "node --env-file=.env --watch src/app.js"
   },
   "keywords": [
     "NodeJS",

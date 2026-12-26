@@ -1,2 +1,6 @@
 node_modules
 app.txt
+node_modules/
+.env
+.env.*
+!.env.example
